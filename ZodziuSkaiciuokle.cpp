@@ -4,6 +4,7 @@
 #include <sstream>
 #include <string>
 #include <cctype>
+#include <vector>
 using namespace std;
 
 
@@ -40,20 +41,43 @@ string LowercaseZodis(string zodis) {
 
 int main() {
     map<string, int> zodziai;
+    map<string, vector<int>> eilutes;
 
-    string tekstas = "labas LABAS, Labas! geros dienos Dienos, visiems, Žiovauti, žiovauti";
+    string tekstas = R"(
+    labas LABAS, Labas!
+    geros dienos Dienos, visiems,
+    iovauti, žiovauti
+    deinos,
+    dienos
+    dienos)";
 
     stringstream ss(tekstas);
-    string zodis;
+    string eilute;
+    int eilutesNumeris = 0;
 
-    while (ss >> zodis) {
-        zodis = SkyribosZenkluPasalinimoFunkcija(zodis);
-        zodis = LowercaseZodis(zodis);
-        if(zodziai.count(zodis)) {
-            zodziai.at(zodis) ++;
-        }
-        else {
-            zodziai.insert({zodis,1});
+    while (getline(ss, eilute)) {
+        eilutesNumeris++;
+        stringstream ss(eilute);
+        string zodis;
+
+        while (ss >> zodis) {
+            zodis = SkyribosZenkluPasalinimoFunkcija(zodis);
+            zodis = LowercaseZodis(zodis);
+
+            if (zodis.empty()) {
+                continue;
+            }
+
+            if(zodziai.count(zodis)) {
+                zodziai.at(zodis) ++;
+            }
+            else {
+                zodziai.insert({zodis,1});
+            }
+
+            if (eilutes[zodis].empty() || eilutes[zodis].back() != eilutesNumeris) {
+                eilutes[zodis].push_back(eilutesNumeris);
+            }
         }
     }
 
@@ -62,6 +86,20 @@ int main() {
             cout << zodis.first << " : " << zodis.second << endl;
         }
     }  
+
+    cout << "\nCross-reference lentele:\n";
+
+    for (const auto& zodis : zodziai) {
+        if (zodis.second > 1) {
+            cout << zodis.first << " : ";
+
+            for (int nr : eilutes[zodis.first]) {
+                cout << nr << " ";
+            }
+
+            cout << endl;
+        }
+    }
 
     return 0;
 }

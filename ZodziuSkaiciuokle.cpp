@@ -5,10 +5,9 @@
 #include <string>
 #include <cctype>
 #include <vector>
+#include <fstream>
 using namespace std;
 
-
-/*The .at() function is often preferred over square brackets [] because it throws an error message if the element does not exist:*/
 
 string SkyribosZenkluPasalinimoFunkcija(string zodis) {
     for (int raide = 0; raide < zodis.length(); raide++) {
@@ -39,23 +38,21 @@ string LowercaseZodis(string zodis) {
     return zodis;
 }
 
-int main() {
-    map<string, int> zodziai;
-    map<string, vector<int>> eilutes;
 
-    string tekstas = R"(
-    labas LABAS, Labas!
-    geros dienos Dienos, visiems,
-    iovauti, žiovauti
-    deinos,
-    dienos
-    dienos)";
 
-    stringstream ss(tekstas);
+double SkaitytiIsFailo(const string& failoVardas, map<string, int> zodziai, map<string, vector<int>> eilutes ) {
+   
+    ifstream failas (failoVardas);
+
+    if (!failas) {
+        cout << "\033[31mNepavyko atidaryti failo.\033[0m" << endl;
+        return -1;
+    }
+
     string eilute;
     int eilutesNumeris = 0;
 
-    while (getline(ss, eilute)) {
+    while (getline(failas, eilute)) {
         eilutesNumeris++;
         stringstream ss(eilute);
         string zodis;
@@ -80,7 +77,23 @@ int main() {
             }
         }
     }
+}
 
+
+int main() {
+    map<string, int> zodziai;
+    map<string, vector<int>> eilutes;
+
+    /*
+    string tekstas = R"(
+    labas LABAS, Labas!
+    geros dienos Dienos, visiems,
+    Žiovauti, žiovauti
+    deinos,
+    dienos
+    dienos)"; */
+    SkaitytiIsFailo("tekstas.txt", zodziai, eilutes);
+    
     for (const auto& zodis : zodziai) {
         if (zodis.second > 1) {
             cout << zodis.first << " : " << zodis.second << endl;

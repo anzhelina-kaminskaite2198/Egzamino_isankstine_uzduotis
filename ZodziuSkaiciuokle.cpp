@@ -9,11 +9,40 @@
 using namespace std;
 
 
+bool IvedimoKlaidos (int kintamasis, int pasirinkimuSk) {
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(100000000, '\n');
+        cout << "\n\n\033[31mKlaida: netinkamas pasirinkimas.\033[0m" << endl;
+        return false;
+    }
+    else if (kintamasis >= 1 && kintamasis <= pasirinkimuSk) {
+        return true;
+    } else {
+        cout << "\033[31mKlaida: netinkamas pasirinkimas.\033[0m\n" << endl;
+        return false;
+    }
+}
+
 string SkyribosZenkluPasalinimoFunkcija(string zodis) {
     for (int raide = 0; raide < zodis.length(); raide++) {
         if (ispunct(static_cast<unsigned char>(zodis[raide]))) {
             zodis.erase(raide, 1);
             raide--;
+        }
+    }
+
+    string skyrybosZenklai[] = {
+        "„", "“", "”", "‘", "’",
+        "–", "—", "−",
+        "…"
+    };
+
+    for (const string& zenklas : skyrybosZenklai) {
+        size_t pozicija = 0;
+
+        while ((pozicija = zodis.find(zenklas, pozicija)) != string::npos) {
+            zodis.erase(pozicija, zenklas.length());
         }
     }
     return zodis;
@@ -38,15 +67,13 @@ string LowercaseZodis(string zodis) {
     return zodis;
 }
 
-
-
-double SkaitytiIsFailo(const string& failoVardas, map<string, int> zodziai, map<string, vector<int>> eilutes ) {
+void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<string, vector<int>>& eilutes ) {
    
     ifstream failas (failoVardas);
 
     if (!failas) {
         cout << "\033[31mNepavyko atidaryti failo.\033[0m" << endl;
-        return -1;
+        return;
     }
 
     string eilute;
@@ -77,6 +104,30 @@ double SkaitytiIsFailo(const string& failoVardas, map<string, int> zodziai, map<
             }
         }
     }
+
+    ofstream rezultatai("rezultatai.txt");
+    rezultatai <<  "\nZodziu Kartojimo Daznis\n";
+
+    for (const auto& zodis : zodziai) {
+        if (zodis.second > 1) {
+            rezultatai << zodis.first << " : " << zodis.second << endl;
+        }
+    }  
+
+    rezultatai << "\nCross-reference lentele:\n";
+    for (const auto& zodis : zodziai) {
+        if (zodis.second > 1) {
+            rezultatai << zodis.first << " : ";
+
+            for (int nr : eilutes[zodis.first]) {
+                rezultatai << nr << " ";
+            }
+
+            rezultatai << endl;
+        }
+    }
+
+    rezultatai.close();
 }
 
 
@@ -84,35 +135,53 @@ int main() {
     map<string, int> zodziai;
     map<string, vector<int>> eilutes;
 
-    /*
-    string tekstas = R"(
-    labas LABAS, Labas!
-    geros dienos Dienos, visiems,
-    Žiovauti, žiovauti
-    deinos,
-    dienos
-    dienos)"; */
-    SkaitytiIsFailo("tekstas.txt", zodziai, eilutes);
-    
-    for (const auto& zodis : zodziai) {
-        if (zodis.second > 1) {
-            cout << zodis.first << " : " << zodis.second << endl;
-        }
-    }  
+    while (true) {
 
-    cout << "\nCross-reference lentele:\n";
+        int pasirinkimas;
+        cout << "\n              MENIU\n"
+             << "-----------------------------------\n"
+             << "1  Nuskaityti faila\n"
+             << "2  Iseiti\n";
 
-    for (const auto& zodis : zodziai) {
-        if (zodis.second > 1) {
-            cout << zodis.first << " : ";
+        cin >> pasirinkimas;
+        
+        if (!IvedimoKlaidos(pasirinkimas, 2)) { continue; }
 
-            for (int nr : eilutes[zodis.first]) {
-                cout << nr << " ";
+        switch (pasirinkimas){
+
+            case 1: {
+                string failas;
+
+                cout << "Is kokio failo noretumet nuskaityti studentu duomenis?\n"
+                    << "pvz: tekstas.txt\n";
+                cin >> failas;
+
+                SkaitytiIsFailo(failas, zodziai, eilutes);
+                
+                cout << "\nZodziu Kartojimo Daznis\n";
+                for (const auto& zodis : zodziai) {
+                    if (zodis.second > 1) {
+                        cout << zodis.first << " : " << zodis.second << endl;
+                    }
+                }  
+
+                cout << "\nCross-reference lentele:\n";
+                for (const auto& zodis : zodziai) {
+                    if (zodis.second > 1) {
+                        cout << zodis.first << " : ";
+
+                        for (int nr : eilutes[zodis.first]) {
+                            cout << nr << " ";
+                        }
+
+                        cout << endl;
+                    }
+                }
+                continue;
             }
-
-            cout << endl;
+            case 2:
+                return 0;
         }
     }
-
     return 0;
 }

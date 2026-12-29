@@ -24,12 +24,18 @@ bool IvedimoKlaidos (int kintamasis, int pasirinkimuSk) {
     }
 }
 
-string SkyribosZenkluPasalinimoFunkcija(string zodis) {
-    for (int raide = 0; raide < zodis.length(); raide++) {
-        if (ispunct(static_cast<unsigned char>(zodis[raide]))) {
-            zodis.erase(raide, 1);
-            raide--;
-        }
+string PasalintiBruksnelius(string zodis) {
+    size_t pradzia = zodis.find_first_not_of('-');
+    if (pradzia == string::npos) return "";
+    size_t pabaiga = zodis.find_last_not_of('-');
+    return zodis.substr(pradzia, pabaiga - pradzia + 1);
+    
+}
+
+string PakeistySkyribosZenklusTarpais (string eilute) {
+
+    for (char& c : eilute) {
+        if (ispunct(static_cast<unsigned char>(c)) && c != '-') c = ' ';
     }
 
     string skyrybosZenklai[] = {
@@ -41,11 +47,11 @@ string SkyribosZenkluPasalinimoFunkcija(string zodis) {
     for (const string& zenklas : skyrybosZenklai) {
         size_t pozicija = 0;
 
-        while ((pozicija = zodis.find(zenklas, pozicija)) != string::npos) {
-            zodis.erase(pozicija, zenklas.length());
+        while ((pozicija = eilute.find(zenklas, pozicija)) != string::npos) {
+            eilute.replace(pozicija, zenklas.length(), " ");
         }
     }
-    return zodis;
+    return eilute;
 }
 
 string LowercaseZodis(string zodis) {
@@ -68,7 +74,8 @@ string LowercaseZodis(string zodis) {
 }
 
 void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<string, vector<int>>& eilutes ) {
-   
+    zodziai.clear();
+    eilutes.clear();
     ifstream failas (failoVardas);
 
     if (!failas) {
@@ -81,11 +88,11 @@ void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<s
 
     while (getline(failas, eilute)) {
         eilutesNumeris++;
-        stringstream ss(eilute);
+        stringstream ss(PakeistySkyribosZenklusTarpais(eilute));
         string zodis;
 
         while (ss >> zodis) {
-            zodis = SkyribosZenkluPasalinimoFunkcija(zodis);
+            zodis = PasalintiBruksnelius(zodis);
             zodis = LowercaseZodis(zodis);
 
             if (zodis.empty()) {
@@ -144,6 +151,7 @@ int main() {
              << "2  Iseiti\n";
 
         cin >> pasirinkimas;
+        if (cin.eof()) break;
         
         if (!IvedimoKlaidos(pasirinkimas, 2)) { continue; }
 

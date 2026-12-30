@@ -27,21 +27,21 @@ int main() {
             case 1: {
                 string failas;
 
-                cout << "Is kokio failo noretumet nuskaityti studentu duomenis?\n"
+                cout << "Is kokio failo noretumet nuskaityti duomenis?\n"
                     << "pvz: tekstas.txt\n";
                 cin >> failas;
 
                 SkaitytiIsFailo(failas, zodziai, eilutes);
                 RastiURL(failas);
                 
-                cout << "\nZodziu Kartojimo Daznis\n";
+                cout << "\n-----------Zodziu Kartojimo Daznis--------------\n";
                 for (const auto& zodis : zodziai) {
                     if (zodis.second > 1) {
                         cout << zodis.first << " : " << zodis.second << endl;
                     }
                 }  
 
-                cout << "\nCross-reference lentele:\n";
+                cout << "\n--------Cross-reference lentele:-------------\n";
                 for (const auto& zodis : zodziai) {
                     if (zodis.second > 1) {
                         cout << zodis.first << " : ";

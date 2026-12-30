@@ -8,6 +8,7 @@
 #include <fstream>
 #include <regex>
 #include <set>
+#include <algorithm> 
 #include "funkcijos.h"
 using namespace std;
 
@@ -44,7 +45,7 @@ string PakeistySkyribosZenklusTarpais (string eilute) {
     string skyrybosZenklai[] = {
         "„", "“", "”", "‘", "’",
         "–", "—", "−",
-        "…"
+        "…", "«", "»", "\xC2\xA0", "\xEF\xBB\xBF" 
     };
 
     for (const string& zenklas : skyrybosZenklai) {
@@ -113,7 +114,7 @@ void RastiURL (const string& failoVardas) {
     }
 
     ofstream rezultatai("rezultatai.txt", ios::app);
-    rezultatai << "\nRasti URL adresai:\n";
+    rezultatai << "\n---------------Rasti URL adresai:------------------\n";
 
     for (const string& adresas : linkai) {
         rezultatai << adresas << endl;
@@ -123,7 +124,7 @@ void RastiURL (const string& failoVardas) {
 
     rezultatai.close();
 
-    cout << "\nRasti URL adresai:\n";
+    cout << "\n----------------Rasti URL adresai:--------------\n";
 
     for (const string& adresas : linkai) {
         cout << adresas << endl;
@@ -181,7 +182,7 @@ void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<s
     }
 
     ofstream rezultatai("rezultatai.txt");
-    rezultatai <<  "\nZodziu Kartojimo Daznis\n";
+    rezultatai <<  "\n------------Zodziu Kartojimo Daznis-------------\n";
 
     for (const auto& zodis : zodziai) {
         if (zodis.second > 1) {
@@ -189,7 +190,7 @@ void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<s
         }
     }  
 
-    rezultatai << "\nCross-reference lentele:\n";
+    rezultatai << "\n-------------Cross-reference lentele:----------------\n";
     for (const auto& zodis : zodziai) {
         if (zodis.second > 1) {
             rezultatai << zodis.first << " : ";

@@ -6,6 +6,8 @@
 #include <cctype>
 #include <vector>
 #include <fstream>
+#include <regex>
+#include <set>
 using namespace std;
 
 
@@ -73,6 +75,70 @@ string LowercaseZodis(string zodis) {
     return zodis;
 }
 
+void RastiURL (const string& failoVardas) {
+    ifstream failas(failoVardas);
+
+    if (!failas) {
+        cout << "\033[31mNepavyko atidaryti failo.\033[0m" << endl;
+        return;
+    }
+
+    regex URL(
+        R"((https?://)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(:[0-9]{1,5})?(/[^\s<>"']*)?)",
+        regex_constants::icase
+    );
+    set<string>linkai;
+    string eilute;
+
+    while (getline(failas, eilute)) {
+
+        auto pradzia = sregex_iterator(eilute.begin(), eilute.end(), URL);
+        auto pabaiga = sregex_iterator();
+
+        for (auto it = pradzia; it != pabaiga; ++it) {
+
+            string adresas = it->str();
+
+            while (!adresas.empty() &&
+                string(".,!?;:)]}").find(adresas.back()) != string::npos) {
+
+                adresas.pop_back();
+            }
+            if (!adresas.empty()) {
+                linkai.insert(adresas);
+            }
+        }
+    
+    }
+
+    ofstream rezultatai("rezultatai.txt", ios::app);
+    rezultatai << "\nRasti URL adresai:\n";
+
+    for (const string& adresas : linkai) {
+        rezultatai << adresas << endl;
+    }
+
+    rezultatai << endl;
+
+    rezultatai.close();
+
+    cout << "\nRasti URL adresai:\n";
+
+    for (const string& adresas : linkai) {
+        cout << adresas << endl;
+    }
+}
+
+string PasalintiURL(const string& eilute) {
+
+    regex URL(
+        R"((https?://)?(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(:[0-9]{1,5})?(/[^\s<>"']*)?)",
+        regex_constants::icase
+    );
+
+    return regex_replace(eilute, URL, " ");
+}
+
 void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<string, vector<int>>& eilutes ) {
     zodziai.clear();
     eilutes.clear();
@@ -87,6 +153,7 @@ void SkaitytiIsFailo(const string& failoVardas, map<string, int>& zodziai, map<s
     int eilutesNumeris = 0;
 
     while (getline(failas, eilute)) {
+        eilute = PasalintiURL(eilute);
         eilutesNumeris++;
         stringstream ss(PakeistySkyribosZenklusTarpais(eilute));
         string zodis;
@@ -165,6 +232,7 @@ int main() {
                 cin >> failas;
 
                 SkaitytiIsFailo(failas, zodziai, eilutes);
+                RastiURL(failas);
                 
                 cout << "\nZodziu Kartojimo Daznis\n";
                 for (const auto& zodis : zodziai) {
@@ -185,6 +253,7 @@ int main() {
                         cout << endl;
                     }
                 }
+                
                 continue;
             }
             case 2:

@@ -1,3 +1,14 @@
+/**
+ * @file funkcijos.cpp
+ * @author Anzhelina
+ * @brief zodziu ir nuorodu radimo ir tvarkymo funkciju realizacija
+ * @version 1.0
+ * @date 2026-12-31
+ * 
+ * @copyright Copyright (c) 2026
+ * 
+ */
+
 #include <map>
 #include <string>
 #include <iostream>

@@ -1,3 +1,14 @@
+/**
+ * @file ZodziuSkaiciuokle.cpp
+ * @author Anzhelina
+ * @brief Programos meniu ir pagrindine eiga
+ * @version 1.0
+ * @date 2026-12-31
+ * 
+ * @copyright Copyright (c) 2026
+ * 
+ */
+
 #include <map>
 #include <string>
 #include <iostream>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['failai_0',['Failai',['../index.html#autotoc_md2',1,'']]]
+  ['ctrl_20f_0',['Žodžių skaičiuoklė – The OG Ctrl+F',['../index.html',1,'']]]
 ];

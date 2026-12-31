@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['žodžių_20skaičiuoklė_0',['Žodžių skaičiuoklė',['../index.html',1,'']]]
+  ['og_20ctrl_20f_0',['Žodžių skaičiuoklė – The OG Ctrl+F',['../index.html',1,'']]]
 ];

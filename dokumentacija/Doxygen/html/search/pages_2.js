@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['skaičiuoklė_0',['Žodžių skaičiuoklė',['../index.html',1,'']]]
+  ['naudojamos_20technologijos_0',['Naudojamos technologijos',['../index.html#autotoc_md3',1,'']]]
 ];

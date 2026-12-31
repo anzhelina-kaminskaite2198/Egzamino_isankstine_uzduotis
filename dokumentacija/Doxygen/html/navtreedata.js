@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "The OG Ctrl+F", "index.html", [
-    [ "Žodžių skaičiuoklė", "index.html", "index" ],
+    [ "Žodžių skaičiuoklė – The OG Ctrl+F", "index.html", "index" ],
     [ "Files", "files.html", [
       [ "File List", "files.html", "files_dup" ],
       [ "File Members", "globals.html", [

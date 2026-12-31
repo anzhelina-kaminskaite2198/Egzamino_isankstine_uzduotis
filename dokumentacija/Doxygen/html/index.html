@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>The OG Ctrl+F: Žodžių skaičiuoklė</title>
+<title>The OG Ctrl+F: Žodžių skaičiuoklė – The OG Ctrl+F</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -110,32 +110,46 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Žodžių skaičiuoklė </div></div>
+  <div class="headertitle"><div class="title">Žodžių skaičiuoklė – The OG Ctrl+F </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__c_1_2_users_2_admin_2_documents_2_i_i_i_2_o_p_2_isankstine_2_r_e_a_d_m_e"></a></p>
-<p>Programa iš tekstinio failo (UTF-8):</p>
+<p>Programa, skirta tekstinių failų analizei. Ji nuskaito UTF-8 koduotės tekstinį failą ir:</p>
 <ul>
-<li>suskaičiuoja, kiek kartų pasikartoja žodžiai (<span class="tt">std::map&lt;string, int&gt;</span>);</li>
-<li>sudaro pasikartojančių žodžių cross-reference lentelę (<span class="tt">std::map&lt;string, vector&lt;int&gt;&gt;</span>);</li>
-<li>suranda URL adresus ir patikrina jų galūnes pagal IANA TLD sąrašą (<span class="tt">std::set</span>).</li>
+<li>Suskaičiuoja, kiek kartų tekste pasikartoja kiekvienas žodis, naudodama <span class="tt">std::map&lt;std::string, int&gt;</span>.</li>
+<li>Sudaro pasikartojančių žodžių <em>cross-reference</em> lentelę, kurioje nurodomi eilučių numeriai. Tam naudojama <span class="tt">std::map&lt;std::string, std::vector&lt;int&gt;&gt;</span>.</li>
+<li>Suranda tekste esančius URL adresus.</li>
+<li>Patikrina URL adresų domenų galūnes pagal IANA aukščiausio lygio domenų (TLD) sąrašą. Nuorodoms saugoti naudojamas <span class="tt">std::set</span>.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Paleidimas</h1>
-<p>Reikia C++17 kompiliatoriaus ir CMake. Komandos vykdomos repozicijos aplanke: </p><pre class="fragment">cmake -S . -B build
-cmake --build build
-./build/ZodziuSkaiciuokle
-</pre><p>Naudojant Visual Studio: <span class="tt">build\Debug\ZodziuSkaiciuokle.exe</span>.</p>
+<ol type="1">
+<li>Atsisiųskite <span class="tt">theOGCtrlF_Setup.exe</span> failą iš GitHub <b>Releases</b> skilties.</li>
+<li>Paleiskite atsisiųstą diegimo failą ir įdiekite programą.</li>
+<li>Programos aplanke sukurkite savo norimą <span class="tt">.txt</span> failą, kurį naudosite analizei.</li>
+<li>Paleiskite programą ir įveskite sukurto tekstinio failo pavadinimą.</li>
+</ol>
+<p><b>Svarbu:</b> tekstinis failas turi būti tame pačiame aplanke, kuriame yra programos vykdomasis failas, jeigu įvedate tik failo pavadinimą.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-Failai</h1>
+Rezultatų failai</h1>
+<p>Programa po paleidimo sukuria <span class="tt">rezultatai.txt</span> failą, kuriame pateikiami analizės rezultatai:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Failas  </th><th class="markdownTableHeadNone">Paskirtis  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">tekstas.txt</span>  </td><td class="markdownTableBodyNone">pradinis tekstas  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">rezultatai.txt</span>  </td><td class="markdownTableBodyNone">žodžiai, pasikartoję daugiau nei kartą; jų eilučių numriai bei rastos nuorodos  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">rezultatai.txt</span>  </td><td class="markdownTableBodyNone">Žodžiai, pasikartoję daugiau nei vieną kartą, jų pasikartojimų skaičius, eilučių numeriai ir rastos URL nuorodos.  </td></tr>
 </table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Naudojamos technologijos</h1>
+<ul>
+<li>C++</li>
+<li>C++17</li>
+<li>STL konteineriai: <span class="tt">std::map</span>, <span class="tt">std::vector</span>, <span class="tt">std::set</span></li>
+<li><span class="tt">std::regex</span> URL adresams aptikti</li>
+<li>CMake</li>
+<li>Doxygen</li>
+<li>Inno Setup </li>
+</ul>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

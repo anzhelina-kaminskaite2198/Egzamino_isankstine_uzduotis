@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lowercasezodis_0',['LowercaseZodis',['../funkcijos_8cpp.html#a9aecbdc605fa566bee4e3890acca3b6d',1,'LowercaseZodis(string zodis):&#160;funkcijos.cpp'],['../funkcijos_8h.html#a9aecbdc605fa566bee4e3890acca3b6d',1,'LowercaseZodis(string zodis):&#160;funkcijos.cpp']]]
+  ['ivedimoklaidos_0',['IvedimoKlaidos',['../funkcijos_8cpp.html#a09530845c8f8d5e425f78b8b059908bc',1,'IvedimoKlaidos(int kintamasis, int pasirinkimuSk):&#160;funkcijos.cpp'],['../funkcijos_8h.html#a09530845c8f8d5e425f78b8b059908bc',1,'IvedimoKlaidos(int kintamasis, int pasirinkimuSk):&#160;funkcijos.cpp']]]
 ];

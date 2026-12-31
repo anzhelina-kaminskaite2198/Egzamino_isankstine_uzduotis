@@ -24,12 +24,21 @@
 */
 var NAVTREE =
 [
-  [ "The OG Ctrl+F", "index.html", ]
+  [ "The OG Ctrl+F", "index.html", [
+    [ "Žodžių skaičiuoklė", "index.html", "index" ],
+    [ "Files", "files.html", [
+      [ "File List", "files.html", "files_dup" ],
+      [ "File Members", "globals.html", [
+        [ "All", "globals.html", null ],
+        [ "Functions", "globals_func.html", null ]
+      ] ]
+    ] ]
+  ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"index.html"
+"_zodziu_skaiciuokle_8cpp.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
